@@ -1135,18 +1135,18 @@
     }
 
     function buildNlmPrompt(selectedCode, pack = 'pack_notes_fc') {
-      const focusRules = `TRỌNG TÂM Y1: Chỉ hỏi kiến thức cốt lõi trong MỤC TIÊU bài đại cương (định nghĩa, cơ chế/enzyme/chiều/pha, công thức + đơn vị SI, bài tập cơ bản). BỎ bệnh hiếm ví dụ phụ, lịch sử, kiến thức sau ĐH. Bài ngắn không bôi dài nhồi số lượng.`;
+      const focusRules = `TRỌNG TÂM Y1: Chỉ dùng kiến thức trong tài liệu (tuyệt đối không bịa thêm), bám MỤC TIÊU đại cương; BỎ bệnh hiếm ví dụ phụ, lịch sử, kiến thức sau ĐH. CẤM hỏi kiểu mục lục ("theo tài liệu", "được đề cập trong bài"). Ưu tiên câu hỏi tại sao / vai trò / phân biệt / tình huống ngắn thay vì chỉ thuộc lòng định nghĩa. Bài ngắn không nhồi số lượng.`;
 
       const antiGuessRules = `CHỐNG ĐOÁN MÒ (BẮT BUỘC):
 - 4 phương án A–D dài gần bằng nhau (±20%), cùng cấu trúc; CẤM đáp án đúng dài nhất hay có ngoặc đơn/vế phụ riêng.
-- CẤM nhiễu phi lý và từ cực đoan ("100%", "toàn bộ", "tất cả", "luôn luôn", "không bao giờ").
-- Nhiễu sát giáo trình, chỉ sai 1 chi tiết dễ nhầm (đảo chiều, tráo enzyme/đơn vị/số).`;
+- Phương án nhiễu PHẢI cùng chuyên môn/nhóm kiến thức với đáp án đúng (cấm lấy phần khác như nếp vân da làm nhiễu cho tách chiết DNA), chỉ sai 1 chi tiết dễ nhầm (đảo chiều, tráo enzyme/đơn vị/số).
+- Tránh từ tuyệt đối/cực đoan ("Chỉ...", "trừ...", "100%", "toàn bộ", "tất cả", "luôn luôn", "không bao giờ").`;
 
       const formulaRules = `CÔNG THỨC & LỜI GIẢI: Câu tính toán/định luật/tỷ lệ/định lượng BẮT BUỘC điền "formula" (công thức + đơn vị SI, vd: "I = P/(4πr²) (W/m²)") và ghi bước thay số trong "exp" (xuống dòng \\n). Câu lý thuyết thuần để "formula": "".`;
 
       const atomicCardRules = `THẺ NGUYÊN TỬ: 1 thẻ = 1 ý cốt lõi. Mặt trước ≤ 12 từ, mặt sau ≤ 25 từ (dùng \\n nếu gạch ý). Ô bảng ≤ 12 từ.`;
 
-      const jsonRules = `JSON: CHỈ xuất 1 khối JSON hợp lệ (không lời dẫn, không số trích dẫn [1]). "options" gồm 4 chuỗi không ghi "A./B./C./D.". Chia đều "ans" (0–3). Dùng Unicode (5′→3′, α, β, ΔP, r⁴, T₁/₂, 10⁻¹², π), KHÔNG dùng LaTeX \\. Chỉ dựa nguồn đã chọn.`;
+      const jsonRules = `JSON: CHỈ xuất 1 khối JSON hợp lệ (không lời dẫn, không số trích dẫn [1]). "options" gồm 4 chuỗi không ghi "A./B./C./D.". Phân bố "ans" (0–3) NGẪU NHIÊN (không chạy tuần hoàn 0, 1, 2, 3). Dùng Unicode (5′→3′, α, β, ΔP, r⁴, T₁/₂, 10⁻¹², π), KHÔNG dùng LaTeX \\.`;
 
       const isAll = selectedCode === 'ALL';
       const l = isAll ? null : lessonByCode(selectedCode);
