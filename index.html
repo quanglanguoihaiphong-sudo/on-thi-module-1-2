@@ -409,6 +409,7 @@
       <button data-tab="import" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border-2">⚒️ 2. Lò Rèn & Nạp Tài Liệu</button>
       <button data-tab="quiz" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border-2">⚔️ 3. Đấu Trường & Sổ Sai</button>
       <button data-tab="cards" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border-2">📜 4. Cổ Thư & Bảng Ấn</button>
+      <button data-tab="notes" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border-2">📖 5. Kho Ghi Chú Tóm Tắt</button>
     </nav>
 
     <!-- ==================== TAB 1: BẢN ĐỒ 12 ẢI & LỘ TRÌNH 7 TẦNG ==================== -->
@@ -469,12 +470,12 @@
           <select id="import-lesson-select" class="flex-1 min-w-[200px] rounded-lg bg-[var(--background)] border-2 border-[var(--border)] px-3 py-1.5 text-xs text-[var(--foreground)]"></select>
           <label class="text-[var(--muted-foreground)] font-semibold">Rương quét:</label>
           <select id="import-pack-select" class="flex-1 min-w-[240px] rounded-lg bg-[var(--background)] border-2 border-[var(--border)] px-3 py-1.5 text-xs text-[var(--foreground)]">
-            <option value="pack_notes_fc">Gói 1 · Trọng tâm thi Y1 (~20–25 Flashcard + 2 Bảng + Note)</option>
-            <option value="pack_q1">Gói 2 · 30 Câu Trắc nghiệm Y1 (Nửa đầu · Đủ luật chống đoán mò + Công thức)</option>
-            <option value="pack_q2">Gói 3 · 30 Câu Trắc nghiệm Y1 (Nửa sau · Đủ luật chống đoán mò + Công thức)</option>
-            <option value="pack_q3">Gói 4 · 20 Câu Dễ nhầm / So sánh / Tính nhanh Y1 (Đủ luật + Công thức)</option>
-            <option value="pack_combo">Gói Nhanh · 20 Câu + 15 Thẻ + 1 Bảng (1 lượt gọn · Đủ luật + Công thức)</option>
-            <option value="pack_real_exam">🏆 Gói Đề Thi Thật · 60 Câu (30 Lý Sinh + 30 Sinh Di truyền · 60p)</option>
+            <option value="pack_notes_fc">Gói 1 · Trọng tâm thi Y1 (~20–25 Flashcard + 2 Bảng + Note tóm tắt)</option>
+            <option value="pack_q1">Gói 2 · 30 Câu Trắc nghiệm Y1 (Nửa đầu · Chống đoán mò + Công thức)</option>
+            <option value="pack_q2">Gói 3 · 30 Câu Trắc nghiệm Y1 (Nửa sau · Chống đoán mò + Công thức)</option>
+            <option value="pack_q3">Gói 4 · 20 Câu Dễ nhầm / Đếm phát biểu / Lâm sàng / Tính nhanh</option>
+            <option value="pack_combo">Gói Nhanh · 20 Câu + 15 Thẻ + 1 Bảng + Note (1 lượt gọn)</option>
+            <option value="pack_real_exam">🏆 Gói Đề Thi Thật · 60 Câu (30 Sinh + 30 Lý Sinh [10 tính] · Gồm Lâm sàng · MỚI 100%)</option>
           </select>
         </div>
 
@@ -504,19 +505,30 @@
           <div id="import-status" class="hidden text-xs rounded-lg p-2.5 border-2"></div>
         </div>
 
-        <!-- Notes Vault & Save Shrine -->
-        <div class="rpg-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 flex flex-col justify-between">
+        <!-- Save Shrine & Dedicated Notes Vault Shortcut -->
+        <div class="rpg-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 flex flex-col justify-between">
           <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold">📖 Kho Ghi Chú & Bí Kíp 12 Ải</h3>
-              <span id="notes-count-badge" class="rpg-font text-xs text-[var(--muted-foreground)]">0 mục</span>
+            <div class="rounded-xl border-2 border-[var(--accent)] bg-[var(--background)] p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-[var(--accent)]">📖 Kho Ghi Chú Siêu Tóm Tắt (Đã tách riêng Tab 5)</h3>
+                <span class="rpg-font text-xs font-bold px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]"><span id="notes-quick-count">0</span> mục</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Toàn bộ ghi chú tóm tắt các bài 1.13 → 1.24 đã được tách ra <strong>Tab 5 riêng biệt</strong> có lọc theo môn/bài, tăng giảm cỡ chữ và thu gọn để bạn đọc lại thật thoáng trước giờ thi.
+              </p>
+              <button id="import-go-notes-btn" class="rpg-btn-gold px-3.5 py-2 rounded-lg text-xs">📖 Mở Kho Ghi Chú Tóm Tắt (Tab 5) →</button>
             </div>
-            <input id="note-search-input" type="text" placeholder="Tìm nhanh trong ghi chú đã nạp (tên bài, công thức, từ khóa)..." class="rpg-slot w-full rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-            <div id="notes-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3 text-xs text-[var(--muted-foreground)] space-y-1 leading-relaxed">
+              <div class="font-bold text-[var(--foreground)]">💡 Mẹo chạy nước rút sát giờ thi:</div>
+              <div>1. Vào <strong>Tab 5 (Ghi chú)</strong> đọc lướt toàn bộ ý cốt lõi + công thức trước.</div>
+              <div>2. Chọn <strong>🏆 Gói Đề Thi Thật 60 câu (30 Sinh + 30 Lý Sinh · 10 tính · Lâm sàng)</strong> ở trên, dán sang NotebookLM rồi nạp JSON vào đây.</div>
+              <div>3. Vào <strong>Tab 3 → 🏆 Thi Thật (60c·60p)</strong> để bấm giờ thi thử như thật!</div>
+            </div>
           </div>
 
-          <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-[var(--muted-foreground)]">🔥 Đền Lưu Trữ: bấm <strong>Lưu đè HTML</strong> hoặc <code>Ctrl+S</code></span>
+          <div class="pt-3 border-t border-[var(--border)] space-y-2 text-xs">
+            <div class="text-[var(--muted-foreground)]">🔥 Đền Lưu Trữ: bấm <strong>Lưu đè HTML</strong> hoặc <code>Ctrl+S</code></div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button id="export-html-btn" class="rpg-btn-gold px-2.5 py-1.5 rounded-lg text-xs">💾 Lưu đè HTML</button>
               <button id="export-anki-btn" class="rpg-btn-iron px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold hover:bg-[var(--secondary)]">Xuất Anki (.csv)</button>
@@ -787,6 +799,55 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 5: KHO GHI CHÚ SIÊU TÓM TẮT (ĐỌC NHANH TRƯỚC GIỜ THI) ==================== -->
+    <section id="tab-notes" class="hidden space-y-4">
+      <div class="rpg-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">📖 Kho Ghi Chú Siêu Tóm Tắt — Đọc Nhanh Trước Giờ Thi</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Tách riêng khỏi Lò Rèn, xếp gọn theo đúng thứ tự 1.13 → 1.24 để bạn đọc lướt toàn bộ ý cốt lõi & công thức trước khi làm đề.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span id="notes-count-badge" class="rpg-font px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[var(--primary)] font-bold">0 ghi chú</span>
+            <button id="note-add-toggle-btn" class="rpg-btn-gold px-3 py-1.5 rounded-lg text-xs">+ Thêm ghi chú</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button data-notefilter="all" class="notefilter-btn rpg-btn-gold px-2.5 py-1.5 rounded-lg font-semibold">Tất cả 12 bài</button>
+            <button data-notefilter="lysinh" class="notefilter-btn rpg-btn-iron px-2.5 py-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] font-semibold">⚡ Lý Sinh</button>
+            <button data-notefilter="sinhhoc" class="notefilter-btn rpg-btn-iron px-2.5 py-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] font-semibold">🧬 Sinh học DT</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button id="note-font-dec" class="rpg-btn-iron px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-bold" title="Giảm cỡ chữ">A-</button>
+            <button id="note-font-inc" class="rpg-btn-iron px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-bold" title="Tăng cỡ chữ dễ đọc">A+</button>
+            <button id="note-toggle-collapse-btn" class="rpg-btn-iron px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold">📁 Thu gọn hết</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="note-lesson-filter" class="rounded-lg bg-[var(--background)] border-2 border-[var(--border)] px-2.5 py-1.5 text-xs text-[var(--foreground)] max-w-full sm:max-w-[280px]"></select>
+          <input id="note-search-input" type="text" placeholder="🔍 Tìm nhanh trong ghi chú (tên bài, công thức, bệnh, từ khóa)..." class="rpg-slot flex-1 min-w-[180px] rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <div id="note-quick-add-box" class="hidden pt-3 border-t border-[var(--border)] space-y-2.5 text-xs">
+          <div class="font-bold text-[var(--primary)]">✍️ Thêm ghi chú tóm tắt mới</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="quick-note-lesson" class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-2.5 py-1.5 text-xs text-[var(--foreground)]"></select>
+            <input id="quick-note-title" type="text" placeholder="Tiêu đề ngắn (để trống sẽ tự lấy tên bài)..." class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-2.5 py-1.5 text-xs text-[var(--foreground)]" />
+          </div>
+          <textarea id="quick-note-body" rows="4" placeholder="Gạch đầu dòng các ý tủ, công thức, lưu ý lâm sàng..." class="rpg-slot w-full rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 text-xs text-[var(--foreground)]"></textarea>
+          <div class="flex items-center justify-end gap-2">
+            <button id="quick-note-cancel-btn" class="rpg-btn-iron px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">Hủy</button>
+            <button id="quick-note-save-btn" class="rpg-btn-gold px-3.5 py-1.5 rounded-lg">Lưu ghi chú ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="notes-list" class="space-y-3"></div>
+    </section>
+
   </div>
 
   <!-- ==================== INLINE EDIT MODAL (QUESTIONS & FLASHCARDS) ==================== -->
@@ -873,8 +934,8 @@
   </div>
 
   <!-- ==================== MOBILE BOTTOM RPG DOCK (PHONES ONLY) ==================== -->
-  <div id="mobile-bottom-nav" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card)] border-t-2 border-[var(--border)] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(0,0,0,0.45)]">
-    <div class="grid grid-cols-4 gap-1.5 text-[11px]">
+  <div id="mobile-bottom-nav" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card)] border-t-2 border-[var(--border)] px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(0,0,0,0.45)]">
+    <div class="grid grid-cols-5 gap-1 text-[10px]">
       <button data-mobtab="syllabus" class="mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-lg font-bold border-2">
         <span class="text-base leading-none">🗺️</span>
         <span class="mt-0.5">Bản đồ</span>
@@ -890,6 +951,10 @@
       <button data-mobtab="cards" class="mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-lg font-bold border-2">
         <span class="text-base leading-none">📜</span>
         <span class="mt-0.5">Cổ thư</span>
+      </button>
+      <button data-mobtab="notes" class="mob-tab-btn flex flex-col items-center justify-center py-1.5 rounded-lg font-bold border-2">
+        <span class="text-base leading-none">📖</span>
+        <span class="mt-0.5">Ghi chú</span>
       </button>
     </div>
   </div>
@@ -1120,6 +1185,16 @@
       const fcSel = document.getElementById('fc-lesson-filter');
       fcSel.innerHTML = `<option value="">Mọi đề mục (1.13–1.24)</option>` +
         LESSONS.map(l => `<option value="${l.code}">${escapeHtml(l.code)} · ${escapeHtml(l.title.split(' - ').slice(-1)[0])}</option>`).join('');
+
+      const noteSel = document.getElementById('note-lesson-filter');
+      if (noteSel) {
+        noteSel.innerHTML = `<option value="">Tất cả 12 bài (1.13 → 1.24)</option>` +
+          LESSONS.map(l => `<option value="${l.code}">${escapeHtml(l.title)}</option>`).join('');
+      }
+      const qnSel = document.getElementById('quick-note-lesson');
+      if (qnSel) {
+        qnSel.innerHTML = LESSONS.map(l => `<option value="${l.code}">${escapeHtml(l.title)}</option>`).join('');
+      }
     }
 
     function scoreQuestionGiveaway(qItem) {
@@ -1135,18 +1210,15 @@
     }
 
     function buildNlmPrompt(selectedCode, pack = 'pack_notes_fc') {
-      const focusRules = `TRỌNG TÂM Y1: Chỉ dùng kiến thức trong tài liệu (tuyệt đối không bịa thêm), bám MỤC TIÊU đại cương; BỎ bệnh hiếm ví dụ phụ, lịch sử, kiến thức sau ĐH. CẤM hỏi kiểu mục lục ("theo tài liệu", "được đề cập trong bài"). Ưu tiên câu hỏi tại sao / vai trò / phân biệt / tình huống ngắn thay vì chỉ thuộc lòng định nghĩa. Bài ngắn không nhồi số lượng.`;
+      const focusRules = `TRỌNG TÂM: Chỉ dùng kiến thức trong tài liệu (tuyệt đối không bịa), CẤM hỏi mục lục ("theo tài liệu", "đề cập trong bài"). Ưu tiên tại sao/vai trò/phân biệt/tình huống lâm sàng sát slide (bỏ lịch sử, sau ĐH). KHÔNG dùng lại câu đã tạo trước — tạo MỚI 100%.`;
 
-      const antiGuessRules = `CHỐNG ĐOÁN MÒ (BẮT BUỘC):
-- 4 phương án A–D dài gần bằng nhau (±20%), cùng cấu trúc; CẤM đáp án đúng dài nhất hay có ngoặc đơn/vế phụ riêng.
-- Phương án nhiễu PHẢI cùng chuyên môn/nhóm kiến thức với đáp án đúng (cấm lấy phần khác như nếp vân da làm nhiễu cho tách chiết DNA), chỉ sai 1 chi tiết dễ nhầm (đảo chiều, tráo enzyme/đơn vị/số).
-- Tránh từ tuyệt đối/cực đoan ("Chỉ...", "trừ...", "100%", "toàn bộ", "tất cả", "luôn luôn", "không bao giờ").`;
+      const antiGuessRules = `CHỐNG ĐOÁN MÒ: 4 phương án A–D dài tương đương (±20%), cùng cấu trúc (không ngoặc/vế phụ riêng ở đáp án đúng); nhiễu PHẢI cùng nhóm chuyên môn với đáp án đúng, chỉ sai 1 chi tiết dễ nhầm; tránh từ tuyệt đối ("Chỉ...", "trừ...", "100%", "tất cả", "luôn luôn").`;
 
-      const formulaRules = `CÔNG THỨC & LỜI GIẢI: Câu tính toán/định luật/tỷ lệ/định lượng BẮT BUỘC điền "formula" (công thức + đơn vị SI, vd: "I = P/(4πr²) (W/m²)") và ghi bước thay số trong "exp" (xuống dòng \\n). Câu lý thuyết thuần để "formula": "".`;
+      const formulaRules = `CÔNG THỨC: Câu tính toán/định luật/tỷ lệ BẮT BUỘC điền "formula" (công thức + đơn vị SI) và ghi bước tính trong "exp" (dùng \\n). Lý thuyết thuần để "formula": "".`;
 
-      const atomicCardRules = `THẺ NGUYÊN TỬ: 1 thẻ = 1 ý cốt lõi. Mặt trước ≤ 12 từ, mặt sau ≤ 25 từ (dùng \\n nếu gạch ý). Ô bảng ≤ 12 từ.`;
+      const atomicCardRules = `THẺ NGUYÊN TỬ: 1 thẻ = 1 ý cốt lõi. Trước ≤ 12 từ, sau ≤ 25 từ (dùng \\n). Ô bảng ≤ 12 từ.`;
 
-      const jsonRules = `JSON: CHỈ xuất 1 khối JSON hợp lệ (không lời dẫn, không số trích dẫn [1]). "options" gồm 4 chuỗi không ghi "A./B./C./D.". Phân bố "ans" (0–3) NGẪU NHIÊN (không chạy tuần hoàn 0, 1, 2, 3). Dùng Unicode (5′→3′, α, β, ΔP, r⁴, T₁/₂, 10⁻¹², π), KHÔNG dùng LaTeX \\.`;
+      const jsonRules = `JSON: CHỈ xuất 1 khối JSON hợp lệ (không lời dẫn, không [1]). "options" 4 chuỗi không ghi "A./B./C./D.". "ans" (0–3) NGẪU NHIÊN (không tuần hoàn 0,1,2,3). Dùng Unicode (5′→3′, α, β, ΔP, r⁴, T₁/₂, 10⁻¹², π), không LaTeX \\.`;
 
       const isAll = selectedCode === 'ALL';
       const l = isAll ? null : lessonByCode(selectedCode);
@@ -1156,13 +1228,12 @@
       const roleName = isAll ? 'Lý Sinh & Sinh học – Di truyền Y1' : (isLySinh ? 'Lý Sinh Y1' : 'Sinh học – Di truyền Y1');
 
       if (pack === 'pack_real_exam') {
-        return `Vai trò: Ra ĐỀ THI THẬT Module 1.2 Y1 gồm ĐÚNG 60 CÂU (60 phút · 50/50) phủ đều 12 bài (1.13→1.24) trong Notebook này:
-- 30 câu Lý Sinh (ghi đúng lessonCode, mỗi bài 5 câu): 1.15, 1.16, 1.17, 1.20, 1.21, 1.22 (~40% bài tập tính nhanh có công thức).
-- 30 câu Sinh Di truyền (mỗi bài 5 câu): 1.13, 1.14, 1.18, 1.19, 1.23, 1.24 (gồm cả phả hệ, Hardy–Weinberg, thể Barr, DNA).
-- Độ khó: 40% nhận biết · 40% thông hiểu/dễ nhầm · 20% vận dụng tính toán.
+        return `ĐỀ THI THẬT MỚI 100% (KHÔNG trùng câu cũ): BẮT BUỘC ĐÚNG 60 câu (60p) trải đều 12 bài (1.13→1.24) = 30 Sinh + 30 Lý Sinh (50 lý thuyết/lâm sàng sát slide + ĐÚNG 10 tính toán; có câu đếm phát biểu đúng):
+- ĐÚNG 30 Sinh (1.13,1.14,1.18,1.19,1.23,1.24 — 5c/bài, nhiều ca lâm sàng/bệnh học slide): tên/thể/bệnh đột biến; HC Down & bệnh NST giới tính (bỏ karyotype); ký hiệu & bước lập phả hệ (không tính cấp 3); hệ gene, sửa gene, enzyme tái bản-phiên mã-dịch mã, telomere, nhân sơ/thực; tiêu bản NST; di truyền hệ máu; ung thư.
+- ĐÚNG 30 Lý Sinh (1.15,1.16,1.17,1.20,1.21,1.22 — 5c/bài = ĐÚNG 10 câu tính có "formula"+bước giải & 20 lý thuyết/lâm sàng/ứng dụng): mắt/thấu kính/điều tiết mắt; cường độ & mức cường độ âm; tia & CT phóng xạ; PT Nernst; xung nhịp tim; ứng dụng siêu âm/âm/quang/phóng xạ.
 
-Xuất 1 khối JSON (nếu bị cắt giữa chừng vẫn giữ đúng cấu trúc):
-{"questions":[{"lessonCode":"1.15","q":"Câu hỏi","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"Công thức + đơn vị SI (hoặc rỗng)","exp":"Giải thích / Bước 1...\\nBước 2..."}]}
+Xuất 1 JSON (đúng lessonCode 1.13–1.24):
+{"questions":[{"lessonCode":"1.13","q":"Câu hỏi/Ca lâm sàng","options":["PA1","PA2","PA3","PA4"],"ans":0,"formula":"CT+SI hoặc rỗng","exp":"Giải thích/Bước tính(\\n)"}]}
 
 ${antiGuessRules}
 ${formulaRules}
@@ -1171,8 +1242,8 @@ ${jsonRules}`;
       }
 
       if (pack === 'pack_notes_fc') {
-        return `Vai trò: Giảng viên ${roleName}. Rút gọn trọng tâm hay thi Y1 của ${titleStr} thành 1 khối JSON duy nhất gồm 18–25 Flashcard, 1–2 Bảng so sánh (4–6 hàng) và 1 Note gạch đầu dòng:
-{"flashcards":[{"lessonCode":"${codeStr}","front":"Câu hỏi ≤12 từ","back":"Đáp án ≤25 từ"}],"tables":[{"lessonCode":"${codeStr}","title":"${codeStr} · Bảng so sánh","headers":${isLySinh ? '["Đại lượng","Công thức & Đơn vị","Ứng dụng","Hay nhầm"]' : '["Khái niệm","Đặc điểm","Cơ chế/Vị trí","Hay nhầm"]'},"rows":[["...","...","...","..."]]}],"note":"Ý cốt lõi bắt buộc thuộc"}
+        return `Vai trò: Giảng viên ${roleName}. Rút gọn trọng tâm hay thi Y1 (gồm ý lâm sàng trên slide) của ${titleStr} thành 1 JSON duy nhất gồm 18–25 Flashcard, 1–2 Bảng so sánh (4–6 hàng) và 1 Note siêu tóm tắt gạch đầu dòng:
+{"flashcards":[{"lessonCode":"${codeStr}","front":"Câu hỏi ≤12 từ","back":"Đáp án ≤25 từ"}],"tables":[{"lessonCode":"${codeStr}","title":"${codeStr} · Bảng so sánh","headers":${isLySinh ? '["Đại lượng","Công thức & Đơn vị","Ứng dụng","Hay nhầm"]' : '["Khái niệm","Đặc điểm","Cơ chế/Vị trí","Hay nhầm"]'},"rows":[["...","...","...","..."]]}],"note":"Tóm tắt siêu gọn gạch đầu dòng các ý bắt buộc thuộc"}
 
 ${focusRules}
 ${atomicCardRules}
@@ -1180,8 +1251,8 @@ ${jsonRules}`;
       }
 
       if (pack === 'pack_q1') {
-        return `Vai trò: Giảng viên ${roleName}. Tạo ĐỢT 1: 25–30 câu trắc nghiệm chuẩn thi Y1 cho NỬA ĐẦU ${titleStr}. Xuất 1 khối JSON:
-{"questions":[{"lessonCode":"${codeStr}","q":"Câu hỏi ngắn gọn","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"Công thức + đơn vị SI (hoặc rỗng)","exp":"Giải thích gọn / Bước 1...\\nBước 2..."}]}
+        return `Vai trò: Giảng viên ${roleName}. Tạo ĐỢT 1 MỚI HOÀN TOÀN: 25–30 câu trắc nghiệm chuẩn thi Y1 (gồm câu lâm sàng sát slide) cho NỬA ĐẦU ${titleStr}. Xuất 1 JSON:
+{"questions":[{"lessonCode":"${codeStr}","q":"Câu hỏi","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"Công thức + SI (hoặc rỗng)","exp":"Giải thích / Bước tính (\\n)"}]}
 
 ${antiGuessRules}
 ${formulaRules}
@@ -1190,8 +1261,8 @@ ${jsonRules}`;
       }
 
       if (pack === 'pack_q2') {
-        return `Tiếp tục ĐỢT 2 (KHÔNG trùng Đợt 1): Tạo 25–30 câu trắc nghiệm chuẩn thi Y1 cho NỬA SAU ${titleStr} tới hết bài. Xuất 1 khối JSON:
-{"questions":[{"lessonCode":"${codeStr}","q":"Câu hỏi ngắn gọn","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"Công thức + đơn vị SI (hoặc rỗng)","exp":"Giải thích gọn / Bước 1...\\nBước 2..."}]}
+        return `Tiếp tục ĐỢT 2 MỚI HOÀN TOÀN (KHÔNG trùng trước): Tạo 25–30 câu trắc nghiệm chuẩn thi Y1 (gồm câu lâm sàng sát slide) cho NỬA SAU ${titleStr} tới hết bài. Xuất 1 JSON:
+{"questions":[{"lessonCode":"${codeStr}","q":"Câu hỏi","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"Công thức + SI (hoặc rỗng)","exp":"Giải thích / Bước tính (\\n)"}]}
 
 ${antiGuessRules}
 ${formulaRules}
@@ -1200,8 +1271,8 @@ ${jsonRules}`;
       }
 
       if (pack === 'pack_q3') {
-        return `Tiếp tục ĐỢT 3 (KHÔNG trùng trước): Tạo 20 câu dễ nhầm / so sánh / phủ định ("NGOẠI TRỪ") / tính nhanh chuẩn Y1 cho ${titleStr}. Xuất 1 khối JSON:
-{"questions":[{"lessonCode":"${codeStr}","q":"Câu hỏi so sánh / tính nhanh","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"Công thức + đơn vị SI (hoặc rỗng)","exp":"Điểm dễ nhầm / Bước tính (\\n)"}]}
+        return `Tiếp tục ĐỢT 3 MỚI HOÀN TOÀN (KHÔNG trùng trước): Tạo 20 câu dễ nhầm / so sánh / đếm số phát biểu đúng / lâm sàng / tính nhanh chuẩn Y1 cho ${titleStr}. Xuất 1 JSON:
+{"questions":[{"lessonCode":"${codeStr}","q":"Câu hỏi so sánh / đếm ý / tính nhanh","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"Công thức + SI (hoặc rỗng)","exp":"Điểm dễ nhầm / Bước tính (\\n)"}]}
 
 ${antiGuessRules}
 ${formulaRules}
@@ -1210,8 +1281,8 @@ ${jsonRules}`;
       }
 
       // pack_combo
-      return `Vai trò: Giảng viên ${roleName}. Tạo gói gọn cho ${titleStr}: 20 câu trắc nghiệm + 15 Flashcard + 1 Bảng (4–5 hàng) + 1 Note. Xuất 1 khối JSON:
-{"questions":[{"lessonCode":"${codeStr}","q":"Câu hỏi","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"Công thức + SI (hoặc rỗng)","exp":"Giải thích / Bước tính (\\n)"}],"flashcards":[{"lessonCode":"${codeStr}","front":"≤12 từ","back":"≤25 từ"}],"tables":[{"lessonCode":"${codeStr}","title":"${codeStr} · Bảng so sánh","headers":["Mục","Nội dung","Hay nhầm"],"rows":[["...","...","..."]]}],"note":"Ý cốt lõi"}
+      return `Vai trò: Giảng viên ${roleName}. Tạo gói MỚI HOÀN TOÀN cho ${titleStr}: 20 câu trắc nghiệm (có câu lâm sàng) + 15 Flashcard + 1 Bảng (4–5 hàng) + 1 Note siêu tóm tắt. Xuất 1 JSON:
+{"questions":[{"lessonCode":"${codeStr}","q":"Câu hỏi","options":["PA 1","PA 2","PA 3","PA 4"],"ans":0,"formula":"CT+SI (hoặc rỗng)","exp":"Giải thích / Bước tính (\\n)"}],"flashcards":[{"lessonCode":"${codeStr}","front":"≤12 từ","back":"≤25 từ"}],"tables":[{"lessonCode":"${codeStr}","title":"${codeStr} · Bảng so sánh","headers":["Mục","Nội dung","Hay nhầm"],"rows":[["...","...","..."]]}],"note":"Tóm tắt siêu gọn"}
 
 ${antiGuessRules}
 ${formulaRules}
@@ -1313,7 +1384,7 @@ ${jsonRules}`;
     let activeTab = 'syllabus';
     function switchTab(tab) {
       activeTab = tab;
-      ['syllabus', 'import', 'quiz', 'cards'].forEach(t => {
+      ['syllabus', 'import', 'quiz', 'cards', 'notes'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1334,6 +1405,7 @@ ${jsonRules}`;
       if (tab === 'import') { refreshNlmPrompt(); renderNotes(); }
       if (tab === 'quiz') applyQuizFilter(qFilter, true);
       if (tab === 'cards') { applyFcFilter(fcFilter); renderClozeTablesUI(); }
+      if (tab === 'notes') renderNotes();
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { playSfx('click'); switchTab(b.dataset.tab); }));
     document.querySelectorAll('.mob-tab-btn').forEach(b => b.addEventListener('click', () => { playSfx('click'); switchTab(b.dataset.mobtab); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
@@ -1969,25 +2041,164 @@ ${jsonRules}`;
       document.getElementById('import-status').classList.add('hidden');
     });
 
+    let noteSubjectFilter = 'all';
+    let noteFontLevel = 1; // 0=text-xs, 1=text-sm, 2=text-base
+    let noteAllCollapsed = false;
+    const noteCollapsedIds = new Set();
+
+    function updateNoteFilterUI() {
+      document.querySelectorAll('.notefilter-btn').forEach(b => {
+        const on = b.dataset.notefilter === noteSubjectFilter;
+        b.className = 'notefilter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold ' + (on ? 'rpg-btn-gold' : 'rpg-btn-iron bg-[var(--background)] border-2 border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]');
+      });
+      const colBtn = document.getElementById('note-toggle-collapse-btn');
+      if (colBtn) colBtn.textContent = noteAllCollapsed ? '📂 Mở rộng hết' : '📁 Thu gọn hết';
+    }
+
     function renderNotes() {
-      const kw = (document.getElementById('note-search-input').value || '').toLowerCase().trim();
+      const kw = (document.getElementById('note-search-input')?.value || '').toLowerCase().trim();
+      const selCode = (document.getElementById('note-lesson-filter')?.value || '').trim();
       const list = document.getElementById('notes-list');
-      const items = state.notes.filter(n => !kw || (n.title + ' ' + n.body + ' ' + n.lessonCode).toLowerCase().includes(kw));
-      document.getElementById('notes-count-badge').textContent = `${state.notes.length} mục`;
+      const countBadge = document.getElementById('notes-count-badge');
+      const quickCnt = document.getElementById('notes-quick-count');
+      if (countBadge) countBadge.textContent = `${state.notes.length} ghi chú`;
+      if (quickCnt) quickCnt.textContent = `${state.notes.length}`;
+      updateNoteFilterUI();
+      if (!list) return;
+
+      const items = state.notes
+        .filter(n => {
+          const lessonObj = lessonByCode(n.lessonCode);
+          const subj = lessonObj ? lessonObj.subject : '';
+          if (noteSubjectFilter !== 'all' && subj !== noteSubjectFilter) return false;
+          if (selCode && n.lessonCode !== selCode) return false;
+          if (kw && !(String(n.title || '') + ' ' + String(n.body || '') + ' ' + String(n.lessonCode || '')).toLowerCase().includes(kw)) return false;
+          return true;
+        })
+        .sort((a, b) => String(a.lessonCode || '9.99').localeCompare(String(b.lessonCode || '9.99')));
+
       if (!items.length) {
-        list.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-3 text-center">Chưa có ghi chú nào${kw ? ' khớp từ khóa' : ''}.</div>`;
+        list.innerHTML = `<div class="rpg-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-2.5">
+          <div class="text-3xl">📖</div>
+          <div class="text-sm font-bold">${state.notes.length ? 'Không có ghi chú nào khớp bộ lọc' : 'Kho ghi chú siêu tóm tắt đang trống'}</div>
+          <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">${state.notes.length ? 'Thử xóa từ khóa tìm kiếm hoặc chọn "Tất cả 12 bài".' : 'Mỗi lần bạn nạp Gói 1 / Gói Nhanh từ NotebookLM (hoặc bấm "+ Thêm ghi chú" ở trên), bản tóm tắt siêu gọn sẽ tự xếp ngăn nắp theo từng bài 1.13 → 1.24 để đọc lại trước giờ thi!'}</p>
+          ${state.notes.length ? '' : '<button id="notes-go-import-btn" class="rpg-btn-gold px-4 py-2 rounded-lg text-xs">⚒️ Sang Lò Rèn nạp Gói 1 ngay</button>'}
+        </div>`;
+        document.getElementById('notes-go-import-btn')?.addEventListener('click', () => { playSfx('click'); switchTab('import'); });
         return;
       }
+
+      const fontCls = noteFontLevel === 0 ? 'text-xs' : (noteFontLevel === 2 ? 'text-base' : 'text-sm');
       list.innerHTML = '';
       items.forEach(n => {
-        const d = document.createElement('div');
-        d.className = 'rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 text-xs space-y-1';
-        d.innerHTML = `<div class="flex items-center justify-between gap-2"><strong>${escapeHtml(n.title)}</strong><button class="text-[var(--error)] hover:underline shrink-0">Xóa</button></div><div class="text-[var(--muted-foreground)] whitespace-pre-wrap leading-relaxed max-h-36 overflow-y-auto">${escapeHtml(n.body)}</div>`;
-        d.querySelector('button').addEventListener('click', () => { state.notes = state.notes.filter(x => x.id !== n.id); saveState(); renderNotes(); renderSyllabusViews(); });
-        list.appendChild(d);
+        const lessonObj = lessonByCode(n.lessonCode);
+        const isLs = lessonObj && lessonObj.subject === 'lysinh';
+        const isCollapsed = noteCollapsedIds.has(n.id);
+        const card = document.createElement('article');
+        card.className = 'rpg-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="rpg-font text-[11px] font-bold px-2 py-0.5 rounded border ${isLs ? 'border-[var(--chart-1)] text-[var(--chart-1)]' : 'border-[var(--chart-2)] text-[var(--chart-2)]'} bg-[var(--background)] shrink-0">${isLs ? '⚡' : '🧬'} ${escapeHtml(n.lessonCode || 'Ghi chú')}</span>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)] break-words">${escapeHtml(n.title || n.lessonCode || 'Ghi chú tóm tắt')}</h3>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs shrink-0">
+              <button class="note-btn-toggle rpg-btn-iron px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">${isCollapsed ? 'Mở ▾' : 'Thu gọn ▴'}</button>
+              <button class="note-btn-edit rpg-btn-iron px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✎ Sửa</button>
+              <button class="note-btn-del px-2 py-1 rounded border border-[var(--error)] text-[var(--error)] bg-[var(--background)] hover:bg-[var(--secondary)]">Xóa</button>
+            </div>
+          </div>
+          <div class="note-body-view ${isCollapsed ? 'hidden' : ''} ${fontCls} text-[var(--foreground)] whitespace-pre-wrap leading-relaxed">${escapeHtml(n.body)}</div>
+          <div class="note-edit-wrap hidden space-y-2">
+            <input type="text" class="note-edit-title w-full rounded-lg bg-[var(--background)] border border-[var(--border)] px-2.5 py-1.5 text-xs font-semibold text-[var(--foreground)]" value="${escapeHtml(n.title || '')}" />
+            <textarea rows="6" class="note-edit-body w-full rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 text-xs text-[var(--foreground)] leading-relaxed">${escapeHtml(n.body || '')}</textarea>
+            <div class="flex items-center justify-end gap-2 text-xs">
+              <button class="note-edit-cancel rpg-btn-iron px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Hủy</button>
+              <button class="note-edit-save rpg-btn-gold px-3 py-1 rounded">Lưu ✓</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('.note-btn-toggle').addEventListener('click', () => {
+          playSfx('click');
+          if (noteCollapsedIds.has(n.id)) noteCollapsedIds.delete(n.id);
+          else noteCollapsedIds.add(n.id);
+          renderNotes();
+        });
+        card.querySelector('.note-btn-edit').addEventListener('click', () => {
+          playSfx('click');
+          noteCollapsedIds.delete(n.id);
+          card.querySelector('.note-body-view').classList.add('hidden');
+          card.querySelector('.note-edit-wrap').classList.remove('hidden');
+        });
+        card.querySelector('.note-edit-cancel').addEventListener('click', () => {
+          card.querySelector('.note-edit-wrap').classList.add('hidden');
+          card.querySelector('.note-body-view').classList.remove('hidden');
+        });
+        card.querySelector('.note-edit-save').addEventListener('click', () => {
+          const newTitle = (card.querySelector('.note-edit-title').value || '').trim();
+          const newBody = (card.querySelector('.note-edit-body').value || '').trim();
+          if (!newBody) { showGlobalToast('Nội dung ghi chú không được để trống!', 'err'); return; }
+          n.title = newTitle || n.title;
+          n.body = newBody;
+          saveState();
+          renderNotes();
+          showGlobalToast('Đã lưu chỉnh sửa ghi chú ✓');
+        });
+        card.querySelector('.note-btn-del').addEventListener('click', () => {
+          if (!confirm(`Xóa ghi chú "${n.title}"?`)) return;
+          state.notes = state.notes.filter(x => x.id !== n.id);
+          saveState(); renderNotes(); renderSyllabusViews();
+        });
+        list.appendChild(card);
       });
     }
+
     document.getElementById('note-search-input').addEventListener('input', renderNotes);
+    document.getElementById('note-lesson-filter').addEventListener('change', renderNotes);
+    document.querySelectorAll('.notefilter-btn').forEach(b => b.addEventListener('click', () => {
+      playSfx('click');
+      noteSubjectFilter = b.dataset.notefilter;
+      renderNotes();
+    }));
+    document.getElementById('note-font-dec').addEventListener('click', () => {
+      playSfx('click'); noteFontLevel = Math.max(0, noteFontLevel - 1); renderNotes();
+    });
+    document.getElementById('note-font-inc').addEventListener('click', () => {
+      playSfx('click'); noteFontLevel = Math.min(2, noteFontLevel + 1); renderNotes();
+    });
+    document.getElementById('note-toggle-collapse-btn').addEventListener('click', () => {
+      playSfx('click');
+      noteAllCollapsed = !noteAllCollapsed;
+      noteCollapsedIds.clear();
+      if (noteAllCollapsed) state.notes.forEach(n => noteCollapsedIds.add(n.id));
+      renderNotes();
+    });
+    document.getElementById('note-add-toggle-btn').addEventListener('click', () => {
+      playSfx('click');
+      document.getElementById('note-quick-add-box').classList.toggle('hidden');
+    });
+    document.getElementById('quick-note-cancel-btn').addEventListener('click', () => {
+      document.getElementById('note-quick-add-box').classList.add('hidden');
+    });
+    document.getElementById('quick-note-save-btn').addEventListener('click', () => {
+      const code = document.getElementById('quick-note-lesson').value;
+      const title = (document.getElementById('quick-note-title').value || '').trim();
+      const body = (document.getElementById('quick-note-body').value || '').trim();
+      if (!body) { showGlobalToast('Nhập nội dung ghi chú trước khi lưu nhé!', 'err'); return; }
+      const info = resolveLessonInfo(code, code);
+      state.notes.unshift({
+        id: 'n_' + Date.now(),
+        lessonCode: info.lessonCode,
+        title: title || info.lessonTitle,
+        body
+      });
+      document.getElementById('quick-note-title').value = '';
+      document.getElementById('quick-note-body').value = '';
+      document.getElementById('note-quick-add-box').classList.add('hidden');
+      saveState(); renderNotes(); renderSyllabusViews();
+      showGlobalToast('📖 Đã thêm ghi chú tóm tắt mới ✓');
+    });
+    document.getElementById('import-go-notes-btn').addEventListener('click', () => { playSfx('click'); switchTab('notes'); });
 
     let savedFileHandle = null;
 
@@ -2319,15 +2530,31 @@ ${jsonRules}`;
       const bar = document.getElementById('exam-bar');
       const compBadge = document.getElementById('exam-composition-badge');
       if (mode === 'real_exam') {
-        const lsPicked = sampleBalancedSubject(state.questions.filter(q => q.subject === 'lysinh'), 30);
-        const shPicked = sampleBalancedSubject(state.questions.filter(q => q.subject === 'sinhhoc'), 30);
+        const calcRe = /(\d|tính|bằng bao nhiêu|gấp mấy|giảm mấy|tăng mấy|cường độ âm|mức cường độ|điều tiết|độ tụ|bán rã|phóng xạ|nernst|doppler|poiseuille|db\b|w\/m|đi-ốp|diop|mv\b|hz\b|mhz\b)/i;
+        const isCalcQ = q => (q.formula && String(q.formula).trim().length > 0) || calcRe.test(String(q.q || ''));
+        const lsAll = state.questions.filter(q => q.subject === 'lysinh');
+        const shAll = state.questions.filter(q => q.subject === 'sinhhoc');
+
+        const lsCalcPool = lsAll.filter(isCalcQ);
+        const lsTheoPool = lsAll.filter(q => !isCalcQ(q));
+        const lsCalcPicked = sampleBalancedSubject(lsCalcPool, Math.min(10, lsCalcPool.length));
+        const lsTheoPicked = sampleBalancedSubject(lsTheoPool, Math.min(30 - lsCalcPicked.length, lsTheoPool.length));
+        let lsPicked = [...lsCalcPicked, ...lsTheoPicked];
+        if (lsPicked.length < 30 && lsAll.length > lsPicked.length) {
+          const pickedIds = new Set(lsPicked.map(x => x.id));
+          const extra = sampleBalancedSubject(lsAll.filter(x => !pickedIds.has(x.id)), 30 - lsPicked.length);
+          lsPicked = [...lsPicked, ...extra];
+        }
+        lsPicked = shuffleArr(lsPicked);
+        const lsCalcActual = lsPicked.filter(isCalcQ).length;
+        const shPicked = sampleBalancedSubject(shAll, Math.min(30, shAll.length));
         filteredQs = [...lsPicked, ...shPicked];
         buildOptionOrderMap(filteredQs, true);
         qIndex = 0;
         bar.classList.remove('hidden'); bar.classList.add('flex');
         if (compBadge) {
           compBadge.classList.remove('hidden');
-          compBadge.textContent = `🏆 Đề Thi Thật · ⚡ ${lsPicked.length}/30 Lý Sinh · 🧬 ${shPicked.length}/30 Sinh DT`;
+          compBadge.textContent = `🏆 Thi Thật (${filteredQs.length}/60) · ⚡ ${lsPicked.length}/30 Lý Sinh (${lsCalcActual} tính) · 🧬 ${shPicked.length}/30 Sinh DT`;
         }
         examSeconds = 60 * 60;
         examInitialSeconds = 60 * 60;
@@ -2335,9 +2562,9 @@ ${jsonRules}`;
         updateTimerUI();
         renderQuestion();
         if (lsPicked.length < 30 || shPicked.length < 30) {
-          showGlobalToast(`Đề hiện có ${lsPicked.length} Lý Sinh + ${shPicked.length} Sinh DT (${filteredQs.length}/60 câu). Nạp thêm ở Tab 2 để đủ 60/60 câu nhé!`);
+          showGlobalToast(`Đề hiện có ${lsPicked.length}/30 Lý Sinh + ${shPicked.length}/30 Sinh DT. Nạp thêm ở Tab 2 để đủ chuẩn 30+30 = 60 câu nhé!`);
         } else {
-          showGlobalToast('🏆 Bắt đầu Đề Thi Thật Module 1.2: 60 câu (30 Lý Sinh + 30 Sinh DT) · 60 phút!');
+          showGlobalToast(`🏆 Bắt đầu Đề Thi Thật: 30 Lý Sinh (${lsCalcActual} tính toán) + 30 Sinh DT = 60 câu · 60 phút!`);
         }
         examTimerHandle = setInterval(() => { examSeconds--; updateTimerUI(); if (examSeconds <= 0) submitExam(); }, 1000);
       } else if (mode === 'exam') {
